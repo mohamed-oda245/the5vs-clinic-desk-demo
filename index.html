@@ -401,7 +401,16 @@
     return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
   }
 
-  function bubble(text, side) {
+  // Chat transcript kept in this browser only, so a reload shows the conversation again.
+  var LOGKEY = 'deskChatLog.v1:' + SLUG;
+  var LOG = [];
+  try { LOG = JSON.parse(localStorage.getItem(LOGKEY) || '[]') || []; } catch (e) { LOG = []; }
+  function logPush(kind, text, at) {
+    LOG.push({ k: kind, t: String(text), at: at });
+    try { localStorage.setItem(LOGKEY, JSON.stringify(LOG.slice(-80))); } catch (e) {}
+  }
+
+  function bubble(text, side, noLog, at) {
     var d = document.createElement('div');
     d.className = 'msg ' + side;
     var body = document.createElement('span');
@@ -411,15 +420,16 @@
     if (side !== 'sys') {
       var t = document.createElement('span');
       t.className = 't';
-      t.textContent = clock();
+      t.textContent = at || clock();
       d.appendChild(t);
     }
+    if (!noLog) logPush(side, text, at || clock());
     chat.appendChild(d);
     chat.scrollTop = chat.scrollHeight;
     return d;
   }
 
-  function staffBubble(text) {
+  function staffBubble(text, noLog, at) {
     var d = document.createElement('div');
     d.className = 'msg staff';
     var who = document.createElement('span');
@@ -432,8 +442,9 @@
     d.appendChild(body);
     var t = document.createElement('span');
     t.className = 't';
-    t.textContent = clock();
+    t.textContent = at || clock();
     d.appendChild(t);
+    if (!noLog) logPush('staff', text, at || clock());
     chat.appendChild(d);
     chat.scrollTop = chat.scrollHeight;
   }
@@ -494,7 +505,7 @@
       })
       .catch(function () {
         typing(false);
-        bubble('الشبكة وقعت لحظة، جرّب تبعت تاني. / Connection issue, please try again.', 'in');
+        bubble('الشبكة وقعت لحظة، جرّب تبعت تاني. / Connection issue, please try again.', 'in', true);
         BUSY = false;
         sendBtn.disabled = false;
       });
@@ -659,8 +670,15 @@
       chips.appendChild(b);
     });
 
-    setTimeout(function () { bubble(c.greetAr || 'أهلاً بيك', 'in'); }, 250);
-    setTimeout(function () { bubble(c.greetEn || '', 'in'); }, 900);
+    if (LOG.length) {
+      // A reload: put the saved conversation back instead of starting over.
+      LOG.forEach(function (m) {
+        if (m.k === 'staff') staffBubble(m.t, true, m.at); else bubble(m.t, m.k, true, m.at);
+      });
+    } else {
+      setTimeout(function () { bubble(c.greetAr || 'أهلاً بيك', 'in'); }, 250);
+      setTimeout(function () { bubble(c.greetEn || '', 'in'); }, 900);
+    }
   }
 
   document.getElementById('composer').addEventListener('submit', function (e) {
@@ -688,7 +706,7 @@
         if (tries > 0) {
           return new Promise(function (res) { setTimeout(res, 900); }).then(function () { return loadClinic(tries - 1); });
         }
-        bubble('مش قادر أحمّل بيانات العيادة دلوقتي. / Could not load the clinic details.', 'in');
+        bubble('مش قادر أحمّل بيانات العيادة دلوقتي. / Could not load the clinic details.', 'in', true);
       });
   }
   loadClinic(1);
