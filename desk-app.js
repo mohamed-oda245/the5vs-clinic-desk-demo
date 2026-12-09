@@ -11,6 +11,26 @@
   var bookings = {};
   var order = [];
 
+  // The demo keeps its state in this browser only, but it should survive a reload:
+  // a prospect who refreshes the page mid-demo should not lose the booking they just made.
+  var KEY = 'deskState.v1';
+  function restore() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw) || {};
+      sessions = o.sessions || {};
+      bookings = o.bookings || {};
+      order = o.order || [];
+    } catch (e) {}
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ sessions: sessions, bookings: bookings, order: order }));
+    } catch (e) {}
+  }
+  restore();
+
   function newId() { return 'bk_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
 
   function plain(s) {
@@ -112,6 +132,7 @@
             bookings[booking.id] = booking;
             order.push(booking.id);
           }
+          save();
           var replies = ((out && out.replies) || []).map(plain);
           return { replies: replies, booking: booking, lang: session.lang || 'ar' };
         });
@@ -122,7 +143,7 @@
       if (action === 'confirm') {
         var id = String(body.id || '').slice(0, 40);
         var b = bookings[id];
-        if (b) { b.status = 'confirmed'; b.confirmedAt = Date.now(); }
+        if (b) { b.status = 'confirmed'; b.confirmedAt = Date.now(); save(); }
         return { ok: true, id: id, status: b ? 'confirmed' : 'unknown', message: b ? confirmMessage(b) : null };
       }
 

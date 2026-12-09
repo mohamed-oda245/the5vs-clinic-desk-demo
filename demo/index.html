@@ -177,7 +177,10 @@ const sessionId = localStorage.getItem('demoSession') ||
 const isAr = (t) => /[\u0600-\u06FF]/.test(t);
 const now = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-function addMsg(text, who) {
+let LOG = [];
+try { LOG = JSON.parse(localStorage.getItem('chatLog.v1') || '[]') || []; } catch (e) { LOG = []; }
+function persistLog() { try { localStorage.setItem('chatLog.v1', JSON.stringify(LOG.slice(-80))); } catch (e) {} }
+function paint(text, who) {
   const div = document.createElement('div');
   div.className = 'msg ' + who + (isAr(text) ? ' rtl' : ' ltr');
   div.textContent = text;
@@ -188,6 +191,7 @@ function addMsg(text, who) {
   chat.appendChild(div);
   chat.scrollTop = chat.scrollHeight;
 }
+function addMsg(text, who) { paint(text, who); LOG.push({ t: String(text), w: who }); persistLog(); }
 
 async function send(text) {
   const msg = (text || input.value).trim();
@@ -225,8 +229,14 @@ Promise.resolve(window.ChatLocal.config(slug)).then((c) => {
   document.querySelector('footer').textContent = c.footerEn;
   const box = document.getElementById('chips'); box.innerHTML = '';
   (c.chips || []).forEach((t) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = t; b.onclick = () => send(t); box.appendChild(b); });
-  addMsg(c.greetAr || ('أهلاً بيك في ' + c.nameAr + ' ' + c.emoji), 'in');
-  setTimeout(() => addMsg(c.greetEn || 'أنا المساعد الذكي: برد في ثواني، ٢٤ ساعة، بالعربي أو الإنجليزي. اسألني عن الأسعار، أو احجز ميعادك من هنا 👇\n\nI reply in seconds, 24/7, in Arabic or English. Ask about prices or book right here 👇', 'in'), 500);
+  if (LOG.length) {
+    chat.innerHTML = '';
+    LOG.forEach((m) => paint(m.t, m.w));
+    chat.scrollTop = chat.scrollHeight;
+  } else {
+    addMsg(c.greetAr || ('أهلاً بيك في ' + c.nameAr + ' ' + c.emoji), 'in');
+    setTimeout(() => addMsg(c.greetEn || 'أنا المساعد الذكي: برد في ثواني، ٢٤ ساعة، بالعربي أو الإنجليزي. اسألني عن الأسعار، أو احجز ميعادك من هنا 👇\n\nI reply in seconds, 24/7, in Arabic or English. Ask about prices or book right here 👇', 'in'), 500);
+  }
 }).catch(() => {});
 
 

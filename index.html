@@ -374,7 +374,14 @@
       return v;
     } catch (e) { return ''; }
   })();
-  var sessionId = 'd_' + Math.random().toString(36).slice(2, 10);
+  var sessionId = (function () {
+    try {
+      var k = 'deskSessionId.v1';
+      var v = localStorage.getItem(k);
+      if (!v) { v = 'd_' + Math.random().toString(36).slice(2, 10); localStorage.setItem(k, v); }
+      return v;
+    } catch (e) { return 'd_' + Math.random().toString(36).slice(2, 10); }
+  })();
   var LANG = 'ar';
   var CLINIC = null;
   var BUSY = false;
