@@ -9,6 +9,6 @@ This is the static backup of the live demo at https://the5vs-demo-bot.netlify.ap
 - `/demo/` the WhatsApp-style chat demo (the live one is at https://the5vs-demo-bot.netlify.app/demo)
 - `/demo/?slug=derma` the same chat on the dermatology config
 
-Nothing on these pages sends anything anywhere: the only files loaded are the page itself and the two local scripts beside it. The conversation and the bookings are saved in this browser's local storage only, so a reload keeps them and clearing site data removes them.
+Nothing on these pages sends anything anywhere: the only files loaded are the page itself and the two local scripts beside it. Bookings and the chat on `/demo/` are saved in this browser's local storage only, so a reload keeps them and clearing site data removes them. On the front desk page (`/`) the booking stays on the desk screen after a reload, but the chat bubbles do not come back: the chat restarts with the welcome message.
 
 A simulation, not a real clinic, and not affiliated with any clinic. The prices in the derma demo are placeholder demo numbers.
