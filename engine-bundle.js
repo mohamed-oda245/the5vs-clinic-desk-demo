@@ -491,6 +491,10 @@ const DAY_WORDS = [
   'بعد بكره', 'بعد بكرة', 'النهارده', 'النهاردة', 'انهارده', 'بكره', 'بكرة', 'الاسبوع الجاي', 'الاسبوع الجايه',
   'السبت', 'الاحد', 'الاثنين', 'الاتنين', 'الثلاثاء', 'التلات', 'الاربعاء', 'الاربع', 'الخميس', 'الجمعه', 'الجمعة',
 ];
+// Words that describe when something happened or how long ago, never a person. Matched as whole
+// tokens so a real name that happens to contain one of them is still accepted.
+const NOT_NAME_WORDS = ['امبارح', 'امس', 'بعد', 'قبل', 'يوم', 'اسبوع', 'شهر', 'سنه', 'ساعه', 'دقيقه',
+  'yesterday', 'today', 'tomorrow', 'tonight', 'ago', 'since', 'week', 'month', 'year', 'hour', 'minute'];
 function extractDay(text) {
   const t = norm(stripPhone(text));
   const toks = tokens(t);
@@ -559,6 +563,7 @@ function looksLikeName(nm) {
   const n = norm(s);
   const toks = tokens(n);
   if (DAY_WORDS.some((d) => matches(n, toks, d))) return false;
+  if (NOT_NAME_WORDS.some((w) => toks.indexOf(norm(w)) >= 0)) return false;
   if (/(morning|afternoon|evening|noon|night|الصبح|صباحا|الضهر|العصر|بالليل|المغرب|مساء|ظهرا|عصرا)/.test(n)) return false;
   if ((clinic.services || []).some((x) => (x.keywords || []).some((k) => matches(n, toks, k)))) return false;
   if ((clinic.branches || []).some((x) => (x.keywords || []).some((k) => matches(n, toks, k)))) return false;
@@ -635,7 +640,15 @@ function fillBooking(session, text, step) {
     const nm = extractName(text, true);
     if (nm && !hasAny(nm, INTENTS.yes) && looksLikeName(nm)) {
       b.name = nm;
+      delete b.nameLenient;
       got.push('name');
+      session.nameFails = 0;
+    } else if (!hasAny(text, INTENTS.yes) && !hasAny(text, INTENTS.no)) {
+      session.nameFails = (session.nameFails || 0) + 1;
+      if (session.nameFails >= 2) {
+        const fb = cleanName(stripPhone(text));
+        if (fb) { b.name = fb; b.nameLenient = true; got.push('name'); session.nameFails = 0; }
+      }
     }
   }
   // A bare answer at a free-text step is only saved when it really is that kind of value.
@@ -815,8 +828,16 @@ function handleCallback(session, text) {
     const ph = extractPhone(text);
     const name = extractName(text, true);
     if (ph) session.callback.phone = ph;
-    if (name && looksLikeName(name)) session.callback.name = name;
-    if (!session.callback.name) return L(session, 'ممكن اسمك الأول؟', 'Could I have your name first?');
+    if (name && looksLikeName(name)) { session.callback.name = name; session.cbNameFails = 0; }
+    if (!session.callback.name) {
+      if (hasAny(text, INTENTS.yes) || hasAny(text, INTENTS.no)) return L(session, 'معلش، محتاج اسمك بس (زي: أحمد فتحي).', 'Sorry, I just need your name (e.g. Ahmed Fathy).');
+      session.cbNameFails = (session.cbNameFails || 0) + 1;
+      if (session.cbNameFails >= 2) {
+        const fb = cleanName(stripPhone(text));
+        if (fb) { session.callback.name = fb; session.cbNameFails = 0; return session.callback.phone ? cbDone(session) : askCbPhone(session); }
+      }
+      return L(session, 'معلش، محتاج اسمك بس (زي: أحمد فتحي).', 'Sorry, I just need your name (e.g. Ahmed Fathy).');
+    }
     if (session.callback.phone) return cbDone(session);
     return askCbPhone(session);
   }
@@ -876,7 +897,7 @@ function badSlot(b) {
   b = b || {};
   if (!b.day || !extractDayLoose(b.day)) return 'day';
   if (!b.time || !extractTimeLoose(b.time)) return 'time';
-  if (!b.name || !looksLikeName(b.name)) return 'name';
+  if (!b.name || (!b.nameLenient && !looksLikeName(b.name))) return 'name';
   if (!b.phone || !extractPhone(b.phone)) return 'phone';
   return null;
 }
