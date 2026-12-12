@@ -1565,7 +1565,12 @@ async function handleMessage(session, rawText, llm) {
       return { session, replies };
     }
     if (hasAny(text, INTENTS.medical)) {
+      const kept = session.booking && Object.keys(session.booking).length ? session.booking : null;
       push(medicalReply(session));
+      if (kept) {
+        session.booking = kept;
+        push(L(session, 'حجزك اللي فاتح لسه زي ما هو، نكمله لما تحب.', 'Your open booking is still there; we can finish it whenever you like.'));
+      }
       return { session, replies };
     }
     // an informational question gets answered, then the flow resumes
@@ -1605,6 +1610,13 @@ async function handleMessage(session, rawText, llm) {
   if (wantsBook || wantsCancel || wantsMove) session.afterBooking = false;
   if (session.afterBooking) {
     const explicit = wantsBook || wantsCancel || wantsMove || hasAny(text, INTENTS.human) || allInfoQuestions(text).length || matchService(text);
+    if (!explicit && (hasAny(text, INTENTS.medical) || urgent)) {
+      const ref = session.lastRef;
+      push(medicalReply(session));
+      session.lastRef = ref;
+      if (ref) push(L(session, `حجزك برقم ${ref} لسه زي ما هو، مش محتاج تعمله تاني.`, `Your booking ${ref} is untouched, you do not need to make it again.`));
+      return { session, replies };
+    }
     if (!explicit) {
       push(L(session, `تمام ✅ طلبك مسجل${session.lastRef ? ' برقم ' + session.lastRef : ''} وفريقنا هيتصل بيك للتأكيد قريب. لو عايز تلغي أو تغير الميعاد، ابعتلي هنا في أي وقت.`, `All set ✅ your request is logged${session.lastRef ? ' as ' + session.lastRef : ''} and the team will call to confirm shortly. If you need to cancel or change the time, just message me here.`));
       return { session, replies };
