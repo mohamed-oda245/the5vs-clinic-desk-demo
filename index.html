@@ -9,6 +9,8 @@
 <meta property="og:title" content="استقبال العيادة على واتساب — ديمو من the5vs" />
 <meta property="og:description" content="عميل بيسأل ويحجز على واتساب بالعربي، والحجز بيوصل لشاشة الاستقبال في نفس اللحظة." />
 <style>
+  @font-face{font-family:'Plex Arabic';src:url('assets/fonts/plexarabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+  @font-face{font-family:'Plex Arabic';src:url('assets/fonts/plexarabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
   :root {
     --bg: #0b0d10;
     --panel: #131820;
@@ -25,13 +27,17 @@
     --wa-text: #e9edef;
     --wa-muted: #8696a0;
     --amber: #f5b942;
+    --line-2: #2a3742;
+    --mint-line: var(--mint-line);
+    --mint-bg: var(--mint-bg);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background: radial-gradient(1200px 600px at 80% -10%, #14231e 0%, transparent 60%), var(--bg);
+    background: var(--bg);
     color: var(--ink);
-    font-family: "Segoe UI", -apple-system, Roboto, "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+    font-family: "Plex Arabic", "Segoe UI", -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-synthesis: none;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
@@ -46,17 +52,17 @@
   .brand span { color: var(--mint); }
   .toplink {
     font-size: 13px; color: var(--muted); text-decoration: none;
-    border: 1px solid var(--line); padding: 4px 11px; border-radius: 999px;
+    border: 1px solid var(--line); padding: 4px 10px; border-radius: 8px;
   }
-  .toplink:hover { color: var(--mint); border-color: #2a4b3f; }
+  .toplink:hover { color: var(--mint); border-color: var(--mint-line); }
   .badge {
-    font-size: 12px; color: var(--mint); border: 1px solid #2a4b3f;
-    background: #10211c; padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; color: var(--mint); border: 1px solid var(--mint-line);
+    background: var(--mint-bg); padding: 3px 9px; border-radius: 8px;
   }
 
   .intro { padding: 18px 0 26px; max-width: 760px; }
   .intro h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.25; margin: 0 0 12px; }
-  .intro p { color: var(--muted); font-size: 16.5px; margin: 0 0 10px; }
+  .intro p { color: var(--muted); font-size: 16px; margin: 0 0 10px; }
   .intro .try { color: var(--ink); font-size: 15px; }
   .intro .try b { color: var(--mint); font-weight: 600; }
 
@@ -70,7 +76,7 @@
   /* ---------- phone ---------- */
   .phone {
     background: var(--wa-bg);
-    border: 1px solid #1f2b33;
+    border: 1px solid var(--line-2);
     border-radius: 18px;
     overflow: hidden;
     display: flex; flex-direction: column;
@@ -87,11 +93,11 @@
   }
   .ph-who { flex: 1; min-width: 0; }
   .ph-name { font-size: 15px; font-weight: 600; color: var(--wa-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ph-status { font-size: 11.5px; color: var(--wa-muted); }
+  .ph-status { font-size: 12px; color: var(--wa-muted); }
   .lang { display: flex; gap: 4px; }
   .lang button {
-    font: inherit; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; cursor: pointer;
-    background: transparent; color: var(--wa-muted); border: 1px solid #33454f;
+    font: inherit; font-size: 12px; padding: 3px 8px; border-radius: 6px; cursor: pointer;
+    background: transparent; color: var(--wa-muted); border: 1px solid var(--line-2);
   }
   .lang button.on { background: #00a884; border-color: #00a884; color: #06251c; font-weight: 700; }
 
@@ -104,18 +110,19 @@
   }
   .msg {
     max-width: 84%; padding: 8px 11px 7px; border-radius: 10px;
-    font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+    font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
     color: var(--wa-text); position: relative; animation: pop .16s ease-out;
   }
   @keyframes pop { from { transform: scale(.97); opacity: 0; } }
   .msg.in { align-self: flex-start; background: var(--wa-in); border-start-start-radius: 3px; }
   .msg.out { align-self: flex-end; background: var(--wa-out); border-start-end-radius: 3px; }
-  .msg .t { display: block; text-align: end; font-size: 10.5px; color: #ffffff8a; margin-top: 2px; }
-  .msg.staff { align-self: flex-start; background: #1b3b34; border: 1px solid #2c5c50; }
+  .msg > span[dir] { display: block; text-align: start; }
+  .msg .t { display: block; text-align: end; font-size: 11px; color: #ffffff8a; margin-top: 2px; }
+  .msg.staff { align-self: flex-start; background: #1b3b34; border: 1px solid var(--mint-line); }
   .msg.staff .who { font-size: 11px; color: var(--mint); font-weight: 700; display: block; margin-bottom: 3px; }
   .msg.sys {
     align-self: center; background: #182229; color: var(--wa-muted);
-    font-size: 11.5px; padding: 4px 10px; border-radius: 999px; max-width: 90%; text-align: center;
+    font-size: 12px; padding: 4px 10px; border-radius: 999px; max-width: 90%; text-align: center;
   }
   .typing { align-self: flex-start; background: var(--wa-in); padding: 10px 14px; border-radius: 10px; display: flex; gap: 4px; }
   .typing i { width: 6px; height: 6px; border-radius: 50%; background: #7d8c96; display: block; animation: b 1s infinite; }
@@ -126,30 +133,30 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px 4px; background: var(--wa-bg); min-width: 0; }
   
   .chip {
-    font: inherit; font-size: 12.5px; white-space: nowrap; cursor: pointer;
-    background: #1f2c34; color: var(--wa-text); border: 1px solid #2f414b;
+    font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer;
+    background: #1f2c34; color: var(--wa-text); border: 1px solid var(--line-2);
     padding: 6px 11px; border-radius: 999px;
   }
   .chip:hover { border-color: var(--mint); color: var(--mint); }
 
   .composer {
     display: flex; gap: 8px; padding: 9px 10px 12px; background: var(--wa-bg);
-    border-top: 1px solid #1b262e; min-width: 0;
+    border-top: 1px solid var(--line); min-width: 0;
   }
   .composer input {
-    flex: 1 1 auto; min-width: 0; width: 100%; font: inherit; font-size: 14.5px; padding: 11px 14px; border-radius: 999px;
-    background: #1f2c34; color: var(--wa-text); border: 1px solid #2b3a44; outline: none;
+    flex: 1 1 auto; min-width: 0; width: 100%; font: inherit; font-size: 15px; padding: 11px 14px; border-radius: 999px;
+    background: #1f2c34; color: var(--wa-text); border: 1px solid var(--line-2); outline: none;
   }
   .composer input:focus { border-color: #00a884; }
   .composer button {
     width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 0; cursor: pointer;
-    background: #00a884; color: #06251c; font-size: 17px; display: grid; place-items: center;
+    background: #00a884; color: #06251c; font-size: 18px; display: grid; place-items: center;
   }
   .composer button:disabled { opacity: .5; cursor: default; }
 
   /* ---------- front desk ---------- */
   .desk {
-    background: linear-gradient(180deg, #141b23 0%, #10151c 100%);
+    background: var(--panel);
     border: 1px solid var(--line); border-radius: 18px;
     display: flex; flex-direction: column; min-height: 620px;
     box-shadow: 0 24px 60px -34px #000;
@@ -159,11 +166,9 @@
     padding: 16px 18px; border-bottom: 1px solid var(--line);
   }
   .desk-title { font-weight: 700; font-size: 16px; }
-  .desk-sub { font-size: 12.5px; color: var(--muted); }
-  .count {
-    font-size: 12.5px; color: var(--mint); background: #10211c; border: 1px solid #2a4b3f;
-    padding: 4px 12px; border-radius: 999px; white-space: nowrap;
-  }
+  .desk-sub { font-size: 13px; color: var(--muted); }
+  .count { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .count span { color: var(--ink); font-weight: 600; }
   .inbox { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
   .empty {
     margin: auto; text-align: center; color: var(--muted); font-size: 14px; max-width: 320px;
@@ -174,28 +179,28 @@
     background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
     animation: slide .3s ease-out;
   }
-  .card.fresh { border-color: #2f7d67; box-shadow: 0 0 0 3px #1c3b33; }
+  .card.fresh { border-color: var(--mint-line); border-inline-start: 3px solid var(--mint); }
   @keyframes slide { from { transform: translateY(-6px); opacity: 0; } }
   .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  .pill { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; border: 1px solid; }
-  .pill.pending { color: var(--amber); border-color: #5a4620; background: #241d10; }
-  .pill.ok { color: var(--mint); border-color: #2a4b3f; background: #10211c; }
+  .pill { font-size: 12px; font-weight: 600; padding: 0; border: 0; background: none; }
+  .pill.pending { color: var(--amber); }
+  .pill.ok { color: var(--mint); }
   .ref { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .who { font-weight: 700; font-size: 15px; }
   .who .ph { font-weight: 400; font-size: 13px; color: var(--muted); margin-right: 8px; direction: ltr; display: inline-block; }
   .rows { margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
-  .rows div { font-size: 13.5px; }
+  .rows div { font-size: 14px; }
   .rows dt { font-size: 11px; color: var(--muted); margin: 0 0 1px; }
   .rows dd { margin: 0; }
   .card-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
   .confirm {
-    font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
     background: var(--mint); color: var(--mint-ink); border: 0; padding: 9px 16px; border-radius: 9px;
   }
   .confirm:disabled { opacity: .55; cursor: default; }
   .done { font-size: 13px; color: var(--mint); }
   .desk-foot {
-    border-top: 1px solid var(--line); padding: 12px 18px; font-size: 12.5px; color: var(--muted);
+    border-top: 1px solid var(--line); padding: 12px 18px; font-size: 13px; color: var(--muted);
   }
 
   /* ---------- sections ---------- */
@@ -204,20 +209,20 @@
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .step { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
   .step .n { color: var(--mint); font-weight: 700; font-size: 13px; }
-  .step h3 { margin: 6px 0 6px; font-size: 15.5px; }
+  .step h3 { margin: 6px 0 6px; font-size: 16px; }
   .step p { margin: 0; color: var(--muted); font-size: 14px; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-  ul.plain { margin: 0; padding-inline-start: 20px; color: var(--muted); font-size: 14.5px; }
+  ul.plain { margin: 0; padding-inline-start: 20px; color: var(--muted); font-size: 15px; }
   ul.plain li { margin-bottom: 8px; }
   ul.plain li b { color: var(--ink); font-weight: 600; }
 
   .pricebox { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  table.prices { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.prices { width: 100%; border-collapse: collapse; font-size: 15px; }
   table.prices th, table.prices td { text-align: start; padding: 11px 16px; border-bottom: 1px solid var(--line); }
   table.prices th { font-size: 12px; color: var(--muted); font-weight: 600; background: #111820; }
   table.prices tr:last-child td { border-bottom: 0; }
   table.prices td.p { color: var(--mint); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 14px; color: var(--muted); font-size: 13.5px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 14px; color: var(--muted); font-size: 14px; }
   .meta b { color: var(--ink); font-weight: 600; }
 
   footer.page {
@@ -227,7 +232,7 @@
 
   .toast {
     position: fixed; inset-inline: 16px; bottom: 16px; z-index: 20;
-    background: #10211c; border: 1px solid #2f7d67; color: var(--ink);
+    background: var(--mint-bg); border: 1px solid var(--mint-line); color: var(--ink);
     padding: 12px 16px; border-radius: 12px; font-size: 14px; text-align: center;
     box-shadow: 0 18px 40px -20px #000; display: none;
   }
