@@ -1039,6 +1039,14 @@ function handleBooking(session, text) {
     );
   }
   const step = session.bookingStep || nextMissing(session.booking);
+  // A question asked mid-flow is answered and the step stays where it was. Whole-token intent
+  // matching misses "السعر" because of the article, so the question test is a plain substring.
+  const asksPrice = /(سعر|بكام|اسعار|أسعار|تكلفه|تكلفة|فلوس|price|cost|how much|bekam|bkam)/i.test(text);
+  const asksHours = /(مواعيد|بتفتحوا|بتقفلوا|ساعات العمل|hours|open|close|opening)/i.test(text);
+  const asksWhere = /(فين العيادة|العنوان|عنوانكم|مكانكم|where|address|location)/i.test(text);
+  if (step !== 'service' && asksPrice) return priceReply(session, matchService(text));
+  if (step !== 'service' && asksHours) return hoursReply(session);
+  if (step !== 'service' && asksWhere) return locationReply(session);
   if (step === 'phone' && !extractPhone(text)) {
     const skip = hasAny(text, INTENTS.no) || /skip|later|بدون رقم|من غير رقم|مش دلوقتي|بعدين|واتساب|whatsapp|no number|without/i.test(text);
     if (skip) {
@@ -1429,7 +1437,7 @@ const FRANCO_STRONG = {
   'ta2weem': 'تقويم', 'ta2wim': 'تقويم', 'taqweem': 'تقويم', '3asab': 'عصب', '7ashw': 'حشو', 'asnan': 'اسنان', 'senan': 'اسنان', 'snan': 'اسنان',
   'bokra': 'بكرة', 'bukra': 'بكرة', 'bokrah': 'بكرة', 'bkra': 'بكرة', 'elnharda': 'النهارده', 'nharda': 'النهارده', 'naharda': 'النهارده',
   'sabt': 'السبت', 'ahad': 'الاحد', 'etnein': 'الاتنين', 'itnin': 'الاتنين', 'talat': 'التلات', 'arba3': 'الاربع', 'khamis': 'الخميس', '5amis': 'الخميس', 'gom3a': 'الجمعة', 'gam3a': 'الجمعة',
-  'sa3a': 'ساعة', '3asr': 'العصر', 'maghrib': 'المغرب', 'dohr': 'الضهر', 'duhr': 'الضهر', 'sob7': 'الصبح', 'sabah': 'الصبح', 'saba7': 'الصبح', 'masa': 'مساء', 'masaa': 'مساء', 'leil': 'بالليل', 'layl': 'بالليل', 'lel': 'بالليل', 'subh': 'الصبح', 'bellil': 'بالليل', 'belleil': 'بالليل',
+  'sa3a': 'ساعة', '3asr': 'العصر', 'maghrib': 'المغرب', 'dohr': 'الضهر', 'duhr': 'الضهر', 'sob7': 'الصبح', 'sabah': 'الصبح', 'saba7': 'الصبح', 'masa': 'مساء', 'masaa': 'مساء', 'leil': 'بالليل', 'layl': 'بالليل', 'subh': 'الصبح', 'sobh': 'الصبح', 'sob7': 'الصبح', 'elsubh': 'الصبح', 'bellil': 'بالليل', 'belleil': 'بالليل',
   'aywa': 'ايوه', 'aiwa': 'ايوه', 'ayowa': 'ايوه', 'ayuwa': 'ايوه', 'eywa': 'ايوه', 'tamam': 'تمام', 'tmam': 'تمام', 'la2': 'لا', 'shokran': 'شكرا', 'shukran': 'شكرا',
   'momken': 'ممكن', 'law': 'لو', 'samaht': 'سمحت', 'ezay': 'ازاي', 'feen': 'فين', 'fein': 'فين', 'emta': 'امتى', 'fare3': 'فرع', 'far3': 'فرع',
   '7ad': 'حد', '7aga': 'حاجة', 'mawgood': 'موجود', 'dafa3': 'ادفع', 'fa7s': 'كشف', '2olly': 'قولي', 'olly': 'قولي',
