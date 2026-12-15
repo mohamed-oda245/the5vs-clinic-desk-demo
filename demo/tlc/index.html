@@ -267,7 +267,7 @@
   <section class="intro">
     <h1>استقبال العيادة على واتساب</h1>
     <p>العميل بيسأل عن الأسعار والمواعيد ويحجز ميعاده من واتساب بالعربي. الحجز بيوصل لشاشة الاستقبال في نفس اللحظة، والاستقبال بيأكده، والتأكيد بيرجع للعميل في نفس الشات.</p>
-    <p class="try">جرّب من غير ما تكتب حاجة: اضغط <b id="tryChip">«بكام التبييض؟»</b> أو <b>«عايز أحجز ميعاد»</b> تحت في الشات.</p>
+    <p class="try">جرّب من غير ما تكتب حاجة: اضغط <b id="tryChip">«الكورسات اللي عندكم»</b> أو <b>«عايز أحجز اختبار تحديد المستوى»</b> تحت في الشات.</p>
   </section>
 
   <section class="stage">
@@ -305,7 +305,7 @@
         <div class="empty" id="empty">
           <span class="big"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#5fdcb4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg></span>
           مفيش حجوزات لسه.<br />
-          جرّب تحجز من الشات: اكتب «عايز أحجز» أو «بكام التبييض؟».
+          جرّب تحجز من الشات: اكتب «عايز أحجز اختبار تحديد المستوى» أو «الكورسات اللي عندكم».
         </div>
       </div>
       <div class="desk-foot">
@@ -722,6 +722,34 @@
   post({ action: 'bookings', sessionId: sessionId }).then(function (data) {
     (data && data.bookings || []).slice().reverse().forEach(function (b) { addBooking(b, false); });
   }).catch(function () {});
+})();
+</script>
+
+<script>
+(function () {
+  var orig = window.DeskLocal;
+  if (!orig) return;
+  var COURSES_AR = "كورسات TLC ١٤ كورس في مسارات مختلفة، ودي اللي أقدر أقولهم لك دلوقتي:\\n• الإنجليزي العام (جنرال إنجلش)\\n• تأهيل الكول سنتر\\n• المبيعات والتفاوض\\n• إنجليزي البنوك\\n• إنجليزي الأعمال\\n• التحضير للآيلتس\\n• محادثة مع مدرس أمريكي\\n• كورسات مسجلة تذاكرها في وقتك\\n\\nوالقائمة الكاملة (١٤ كورس) فريق الأكاديمية بيبعتها لك. تحب أحجزلك اختبار تحديد المستوى المجاني؟";
+  var COURSES_EN = "TLC runs 14 courses across different tracks. These are the ones I can name here:\\n- General English\\n- Call-center English\\n- Sales and negotiation\\n- Banking English\\n- Business English\\n- IELTS preparation\\n- Conversation with a native American teacher\\n- Recorded courses you take at your own pace\\n\\nThe team shares the full list of 14. Shall I book your free placement test?";
+  window.DeskLocal = function (body) {
+    body = body || {};
+    if (body.action === 'clinic') {
+      var info = orig(body);
+      info.greetAr = 'أهلاً بيك. أنا مساعد أكاديمية TLC للإنجليزي على واتساب. أقدر أقولك الكورسات المتاحة وأحجزلك اختبار تحديد المستوى المجاني في أقل من دقيقة. اسألني بالعربي أو بالإنجليزي.';
+      info.greetEn = 'Hello. I am the TLC English Academy assistant on WhatsApp. I can tell you about the courses and book your free placement test in under a minute. Ask me in Arabic or English.';
+      info.typeAr = 'أكاديمية لغة إنجليزية';
+      info.footerAr = 'ديمو تفاعلي من the5vs — محاكاة، مش أكاديمية حقيقية';
+      return info;
+    }
+    if (body.action === 'chat') {
+      var text = String(body.text || '');
+      if (/الكورسات|كورسات|courses|course list|ايه الكورسات|what courses/i.test(text)) {
+        var isEn = /^[\x00-\x7F\s]*$/.test(text) && /course/i.test(text);
+        return Promise.resolve({ replies: [isEn ? COURSES_EN : COURSES_AR], booking: null, lang: isEn ? 'en' : 'ar' });
+      }
+    }
+    return orig(body);
+  };
 })();
 </script>
 </body>
