@@ -4,17 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TLC English Academy - demo by the5vs</title>
-<meta name="description" content="ديمو تفاعلي: عميل بيسأل ويحجز ميعاد على واتساب بالعربي، والحجز بيوصل لشاشة استقبال العيادة في نفس اللحظة. من the5vs." />
+<meta name="description" content="ديمو تفاعلي: عميل بيسأل ويحجز ميعاد على واتساب بالعربي، والحجز بيوصل لشاشة استقبال الأكاديمية في نفس اللحظة. من the5vs." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Live build: clinic WhatsApp assistant" />
-<meta property="og:description" content="A working clinic reception assistant on WhatsApp. It answers what reception answers all day, books against real free slots, and passes medical questions to a person. Open it and use it. It is our own build, running end to end." />
+<meta property="og:title" content="TLC English Academy - demo by the5vs" />
+<meta property="og:description" content="A working English-academy reception assistant on WhatsApp: it answers what reception answers all day, books the free placement test, and passes anything it should not answer to a person. Open it and use it. It is our own build, running end to end." />
 <meta property="og:image" content="https://mohamed-oda245.github.io/the5vs-clinic-desk-demo/assets/og-card.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="The5Vs logo" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Live build: clinic WhatsApp assistant" />
-<meta name="twitter:description" content="A working clinic reception assistant on WhatsApp. It answers what reception answers all day, books against real free slots, and passes medical questions to a person. Open it and use it. It is our own build, running end to end." />
+<meta name="twitter:title" content="TLC English Academy - demo by the5vs" />
+<meta name="twitter:description" content="A working English-academy reception assistant on WhatsApp: it answers what reception answers all day, books the free placement test, and passes anything it should not answer to a person. Open it and use it. It is our own build, running end to end." />
 <meta name="twitter:image" content="https://mohamed-oda245.github.io/the5vs-clinic-desk-demo/assets/og-card.png" />
 <style>
   @font-face{font-family:'Plex Arabic';src:url('/the5vs-clinic-desk-demo/assets/fonts/plexarabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
@@ -259,24 +259,24 @@
 <body>
 <header class="top">
   <div class="brand">the5vs<span>.</span></div>
-  <a class="toplink" href="demo/">مساعد العيادة على واتساب</a>
+  <a class="toplink" href="demo/">مساعد الأكاديمية على واتساب</a>
   <span class="badge">ديمو تفاعلي</span>
 </header>
 
 <div class="wrap">
   <section class="intro">
-    <h1>استقبال العيادة على واتساب</h1>
+    <h1>استقبال أكاديمية TLC على واتساب</h1>
     <p>العميل بيسأل عن الأسعار والمواعيد ويحجز ميعاده من واتساب بالعربي. الحجز بيوصل لشاشة الاستقبال في نفس اللحظة، والاستقبال بيأكده، والتأكيد بيرجع للعميل في نفس الشات.</p>
     <p class="try">جرّب من غير ما تكتب حاجة: اضغط <b id="tryChip">«الكورسات اللي عندكم»</b> أو <b>«عايز أحجز اختبار تحديد المستوى»</b> تحت في الشات.</p>
   </section>
 
   <section class="stage">
     <!-- patient side -->
-    <div class="phone" aria-label="شات واتساب مع العيادة">
+    <div class="phone" aria-label="شات واتساب مع الأكاديمية">
       <div class="ph-top">
         <div class="ph-ava" id="ava"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#06251c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5c-1.6-1.4-3.3-2-4.7-1.6C5.4 4.4 4.5 6.3 4.9 8.6c.3 1.8 1 3.4 1.4 5.4.3 1.6.3 3.1.7 4.5.2.8.7 1.2 1.3 1.1.7-.1 1-.7 1.2-1.6l.6-2.6c.2-.8.6-1.3 1.9-1.3s1.7.5 1.9 1.3l.6 2.6c.2.9.5 1.5 1.2 1.6.6.1 1.1-.3 1.3-1.1.4-1.4.4-2.9.7-4.5.4-2 1.1-3.6 1.4-5.4.4-2.3-.5-4.2-2.4-4.7-1.4-.4-3.1.2-4.7 1.6Z"/></svg></div>
         <div class="ph-who">
-          <div class="ph-name" id="clinicName">مساعد العيادة</div>
+          <div class="ph-name" id="clinicName">مساعد الأكاديمية</div>
           <div class="ph-status" id="phStatus">متصل — بيرد في ثواني</div>
         </div>
         <div class="lang" role="group" aria-label="اللغة">
@@ -293,7 +293,7 @@
     </div>
 
     <!-- staff side -->
-    <div class="desk" aria-label="شاشة استقبال العيادة">
+    <div class="desk" aria-label="شاشة استقبال الأكاديمية">
       <div class="desk-top">
         <div>
           <div class="desk-title">شاشة الاستقبال</div>
@@ -335,8 +335,8 @@
       </ul>
       <ul class="plain">
         <li><b>مفيش رقم واتساب حقيقي متوصل</b> في الديمو، ومفيش رسالة بتخرج من الصفحة دي لأي حد.</li>
-        <li><b>العيادة خيالية،</b> والأسعار والمواعيد اللي تحت قائمة افتراضية للديمو، مش لعيادة حقيقية.</li>
-        <li><b>مفيش دفع ولا حجز نهائي،</b> والأسئلة الطبية والأسعار الخاصة بحالة معينة المساعد بيحوّلها للفريق.</li>
+        <li><b>الأكاديمية خيالية،</b> والأسعار والمواعيد اللي تحت قائمة افتراضية للديمو، مش لأكاديمية حقيقية.</li>
+        <li><b>مفيش دفع ولا حجز نهائي،</b> والأسئلة اللي مش من اختصاص المساعد والأسعار الخاصة بحالة معينة المساعد بيحوّلها للفريق.</li>
         <li><b>الحالة بتتحفظ في ذاكرة الخدمة،</b> فلو الديمو قعد فترة من غير استخدام ممكن يبدأ من الأول.</li>
       </ul>
     </div>
@@ -357,13 +357,13 @@
     <h2>في النسخة الحقيقية</h2>
     <div class="cols">
       <ul class="plain">
-        <li><b>نفس المحرك</b> بيتركّب على WhatsApp Business API برقم العيادة، مش على شات داخل صفحة.</li>
-        <li><b>الحجوزات بتتسجل</b> في Google Sheet أو نظام العيادة، والاستقبال بياخد إشعار على طول.</li>
-        <li><b>الأسعار والمواعيد</b> بتتظبط من ملف واحد للعيادة، وبتتغير من غير ما حد يلمس الكود.</li>
+        <li><b>نفس المحرك</b> بيتركّب على WhatsApp Business API برقم الأكاديمية، مش على شات داخل صفحة.</li>
+        <li><b>الحجوزات بتتسجل</b> في Google Sheet أو نظام الأكاديمية، والاستقبال بياخد إشعار على طول.</li>
+        <li><b>الأسعار والمواعيد</b> بتتظبط من ملف واحد للأكاديمية، وبتتغير من غير ما حد يلمس الكود.</li>
       </ul>
       <ul class="plain">
         <li><b>الأسئلة الطبية</b> بتتحول للفريق بمكالمة أو رسالة، من غير ما المساعد يفتي.</li>
-        <li><b>الأرقام بتفضل عند العيادة،</b> والشغل كله على حساب الواتساب بتاعهم.</li>
+        <li><b>الأرقام بتفضل عند الأكاديمية،</b> والشغل كله على حساب الواتساب بتاعهم.</li>
       </ul>
     </div>
   </section>
